@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/logo.svg" alt="PDS Backup Script" width="160">
+</p>
+
 # PDS Backup Script
 
 ## Overview
