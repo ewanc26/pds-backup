@@ -2,8 +2,6 @@
 # Cleanup and log rotation utilities for PDS backup
 # Source this file to use: source "$(dirname "$0")/cleanup.sh"
 
-# ── Remote cleanup ──────────────────────────────────────────────
-
 # Remove backup directories on the remote machine older than the retention window.
 # The date-labeled dir structure makes this a simple mtime-based sweep.
 delete_old_backups() {
@@ -18,8 +16,6 @@ delete_old_backups() {
         2>> "$log_file"
     return $?
 }
-
-# ── Local log rotation ────────────────────────────────────────────
 
 # Two-tier rotation: age-based (30 days) and size-based (1000 lines).
 # A hard purge at 90 days prevents unbounded log growth on the backup host.
