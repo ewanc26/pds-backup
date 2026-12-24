@@ -2,8 +2,6 @@
 # Archive creation and checksum utilities for PDS backup
 # Source this file to use: source "$(dirname "$0")/archive.sh"
 
-# ── Archive utilities ──────────────────────────────────────────────
-
 # Create the compressed archive of the PDS data directory
 create_archive() {
     local source_dir="$1"
@@ -28,8 +26,6 @@ get_remote_checksum() {
 
     ssh "$dest_user@$dest_ip" "sha256sum '$remote_file'" 2>/dev/null | awk '{print $1}'
 }
-
-# ── Change detection ─────────────────────────────────────────────
 
 # Find the newest remote backup archive by directory timestamp.
 # Uses ls -dt across the date-labeled dirs and then find inside the newest one.

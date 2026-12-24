@@ -2,8 +2,6 @@
 # Systemd service management for PDS backup
 # Source this file to use: source "$(dirname "$0")/service.sh"
 
-# ── PDS service management ────────────────────────────────────────
-
 # Confirm the PDS systemd unit exists before attempting stop/start
 pds_service_exists() {
     systemctl list-units --full -all | grep -Fq "pds.service"
